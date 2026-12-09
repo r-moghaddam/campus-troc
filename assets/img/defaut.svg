@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <rect width="300" height="200" fill="#e4e7e5"/>
+  <g fill="none" stroke="#8a948f" stroke-width="4" stroke-linejoin="round">
+    <rect x="115" y="70" width="70" height="56" rx="6"/>
+    <circle cx="134" cy="88" r="6"/>
+    <path d="M118 122l22-20 14 12 10-8 18 16"/>
+  </g>
+  <text x="150" y="152" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="13" fill="#5b6662">Image par défaut</text>
+</svg>
