@@ -1,0 +1,14 @@
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Fichiers personnels de chacun
+*.log
+/tmp/
+
+# Configuration propre à chaque poste (on partage config.example.php à la place)
+includes/config.php
