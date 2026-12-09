@@ -1,0 +1,353 @@
+/* =====================================================================
+   Campus Troc – feuille de style commune
+   ===================================================================== */
+
+/* ---------- Couleurs de la maquette ---------- */
+:root {
+    --vert:          #0f6b55;
+    --vert-fonce:    #0b5544;
+    --vert-clair:    #e6f3ee;
+    --orange:        #c2410c;
+    --orange-fonce:  #9a3412;
+    --rouge:         #b42318;
+    --rouge-clair:   #fdecea;
+    --jaune-clair:   #fff6dd;
+    --bleu-clair:    #e8f0fb;
+
+    --fond:          #f2f4f3;
+    --blanc:         #ffffff;
+    --texte:         #1c2321;
+    --texte-doux:    #5b6662;
+    --bordure:       #dde3e0;
+    --gris-photo:    #e4e7e5;
+
+    --rayon:         8px;
+    --rayon-pilule:  999px;
+    --ombre:         0 1px 2px rgba(16, 24, 20, .06);
+    --largeur-max:   1100px;
+    --police:        "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .75rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p  { margin: 0 0 .75rem; }
+
+a { color: var(--vert); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- En-tête ---------- */
+.entete {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    padding: .75rem 1.5rem;
+}
+.entete__ligne {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+}
+.entete__ligne--compte { margin-top: .6rem; gap: .5rem 1.25rem; }
+
+.logo { display: flex; align-items: center; gap: .6rem; color: var(--texte); }
+.logo:hover { text-decoration: none; }
+.logo__carre {
+    display: grid; place-items: center;
+    width: 2rem; height: 2rem;
+    border-radius: 6px;
+    background: var(--vert); color: var(--blanc);
+    font-size: .8rem; font-weight: 700;
+}
+.logo__nom { font-size: 1.2rem; font-weight: 700; }
+
+.menu { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.menu a, .entete__ligne--compte a:not(.btn) { color: var(--vert); font-size: .95rem; }
+.menu a.actif, .entete__ligne--compte a.actif { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.bonjour { color: var(--texte-doux); font-size: .95rem; }
+
+.pastille {
+    display: inline-block;
+    min-width: 1.3rem;
+    padding: 0 .35rem;
+    margin-left: .2rem;
+    border-radius: var(--rayon-pilule);
+    background: var(--orange); color: var(--blanc);
+    font-size: .75rem; font-weight: 700; text-align: center;
+    line-height: 1.3rem;
+}
+
+/* Bouton déguisé en lien (déconnexion en POST) */
+.form-lien { display: inline; margin: 0; }
+.lien {
+    background: none; border: 0; padding: 0;
+    font: inherit; font-size: .95rem; color: var(--vert);
+    cursor: pointer;
+}
+.lien:hover { text-decoration: underline; }
+
+/* ---------- Contenu et Pied de page ---------- */
+.contenu {
+    flex: 1;
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+}
+
+.pied {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--texte); color: #cfd6d3;
+    font-size: .85rem;
+}
+
+/* ---------- Messages (avec flash et erreurs) ---------- */
+.alerte {
+    padding: .75rem 1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--rayon);
+}
+.alerte--succes { background: var(--vert-clair); border-color: #b9ddcf; color: var(--vert-fonce); }
+.alerte--erreur { background: var(--rouge-clair); border-color: #f5c2bc; color: var(--rouge); }
+.alerte--info   { background: var(--bleu-clair); border-color: #c7d8f2; color: #1e4b8f; }
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-block;
+    padding: .55rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--vert); color: var(--blanc);
+    font: inherit; font-size: .95rem; font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+.btn:hover { background: var(--vert-fonce); text-decoration: none; }
+.btn--orange { background: var(--orange); }
+.btn--orange:hover { background: var(--orange-fonce); }
+.btn--secondaire { background: var(--blanc); color: var(--vert); border: 1px solid var(--bordure); }
+.btn--secondaire:hover { background: var(--vert-clair); }
+.btn--danger { background: var(--rouge); }
+.btn--danger:hover { background: #8f1c13; }
+.btn--large { width: 100%; padding: .7rem 1rem; }
+.btn--petit { padding: .3rem .7rem; font-size: .85rem; }
+
+.formulaire > .btn:not(.btn--large) { justify-self: start; }
+
+/* ---------- Recherche (accueil) ---------- */
+.bandeau {
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    background: var(--vert); color: var(--blanc);
+}
+.bandeau h1 { font-size: 1.8rem; margin-bottom: 1rem; }
+.bandeau label { color: #e3f1ec; }
+
+/* Formulaire de recherche (une ligne) */
+.recherche {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1.3fr auto;
+    gap: .75rem;
+    align-items: end;
+}
+.recherche .champ { margin: 0; }
+
+/* ---------- Formulaires ---------- */
+.formulaire { display: grid; gap: 1rem; }
+.formulaire__ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.champ { display: flex; flex-direction: column; gap: .3rem; }
+.champ label { font-size: .9rem; font-weight: 500; }
+
+input[type=text], input[type=email], input[type=password], input[type=tel],
+input[type=number], input[type=search], input[type=file], select, textarea {
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    background: var(--blanc); color: var(--texte);
+    font: inherit;
+}
+textarea { min-height: 8rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--vert); outline-offset: 0; border-color: var(--vert); }
+
+.champ--case label { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+.champ--erreur input, .champ--erreur select, .champ--erreur textarea { border-color: var(--rouge); background: #fffafa; }
+.champ-erreur { margin: 0; color: var(--rouge); font-size: .85rem; }
+
+.aide       { margin: 0; color: var(--texte-doux); font-size: .85rem; }
+.obligatoire { color: var(--rouge); }
+.facultatif  { color: var(--texte-doux); font-weight: 400; }
+
+/* ---------- Boîtes ---------- */
+.boite {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+}
+.boite--etroite { max-width: 480px; margin-inline: auto; }
+.boite--danger  { border-color: #f1b8b1; }
+.boite--danger h2 { color: var(--rouge); }
+.boite__pied { margin: 1.25rem 0 0; text-align: center; font-size: .9rem; }
+
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.colonnes > .boite { margin-bottom: 0; }
+.colonnes + .boite { margin-top: 1.5rem; }
+
+.titre-section { margin: 2rem 0 1rem; font-size: 1.25rem; }
+.titre-section:first-child { margin-top: 0; }
+
+/* ---------- Catégories ---------- */
+.pilules { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1rem; list-style: none; }
+.pilule {
+    display: inline-block;
+    padding: .35rem .9rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-pilule);
+    background: var(--blanc); color: var(--texte);
+    font-size: .9rem;
+}
+.pilule:hover { border-color: var(--vert); text-decoration: none; }
+.pilule--active { background: var(--vert); border-color: var(--vert); color: var(--blanc); }
+
+/* ---------- Grille d'annonces ---------- */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+.carte {
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    transition: box-shadow .15s, transform .15s;
+}
+.carte:hover { box-shadow: 0 4px 14px rgba(16, 24, 20, .08); transform: translateY(-2px); }
+.carte__lien { display: block; height: 100%; color: inherit; }
+.carte__lien:hover { text-decoration: none; }
+.carte__photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--gris-photo); }
+.carte__corps { padding: .75rem .75rem .9rem; }
+.carte__categorie {
+    margin: 0 0 .2rem;
+    color: var(--vert);
+    font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.carte__titre { margin: 0 0 .35rem; font-size: .95rem; font-weight: 600; }
+.carte__prix  { margin: 0 0 .2rem; font-size: 1.05rem; font-weight: 700; }
+.carte__meta  { margin: 0; color: var(--texte-doux); font-size: .8rem; }
+.carte .badge { margin-top: .5rem; }
+
+.prix--don { color: var(--orange); }
+
+/* ---------- Badges de statut ---------- */
+.badge {
+    display: inline-block;
+    padding: .1rem .55rem;
+    border-radius: var(--rayon-pilule);
+    font-size: .75rem; font-weight: 600;
+}
+.badge--en_ligne { background: var(--vert-clair); color: var(--vert-fonce); }
+.badge--reservee { background: var(--jaune-clair); color: #8a5a00; }
+.badge--vendue   { background: var(--bleu-clair); color: #1e4b8f; }
+.badge--retiree  { background: #eceeed; color: var(--texte-doux); }
+.badge--admin    { background: var(--orange); color: var(--blanc); }
+.badge--non-lu   { background: var(--orange); color: var(--blanc); }
+
+/* ---------- Page d'une annonce ---------- */
+.fiche { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: start; }
+.galerie { display: grid; gap: .5rem; }
+.galerie__principale { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rayon); background: var(--gris-photo); }
+.galerie__miniatures { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.galerie__miniatures img { aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--gris-photo); }
+.fiche__prix { font-size: 1.6rem; font-weight: 700; margin-bottom: .5rem; }
+.fiche__infos { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 1rem 0; }
+.fiche__infos dt { color: var(--texte-doux); }
+.fiche__infos dd { margin: 0; }
+.fiche__description { white-space: pre-line; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.actions form { margin: 0; }
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur { overflow-x: auto; }
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    font-size: .92rem;
+}
+.tableau th, .tableau td { padding: .65rem .8rem; border-bottom: 1px solid var(--bordure); text-align: left; vertical-align: middle; }
+.tableau th { background: #f7f9f8; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--texte-doux); }
+.tableau tr:last-child td { border-bottom: 0; }
+.tableau .nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.tableau tr.non-lu td { font-weight: 600; background: #fffaf6; }
+.tableau form { display: flex; gap: .4rem; margin: 0; }
+.tableau select { width: auto; padding: .3rem .5rem; }
+
+/* ---------- Conversation ---------- */
+.fil { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.bulle {
+    max-width: 70%;
+    padding: .65rem .9rem;
+    border-radius: 12px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    white-space: pre-line;
+}
+.bulle--moi { align-self: flex-end; background: var(--vert-clair); border-color: #b9ddcf; }
+.bulle__meta { display: block; margin-top: .3rem; color: var(--texte-doux); font-size: .75rem; }
+
+/* ---------- Autres (erreurs etc.) ---------- */
+.vide {
+    padding: 2rem;
+    text-align: center;
+    color: var(--texte-doux);
+    background: var(--blanc);
+    border: 1px dashed var(--bordure);
+    border-radius: var(--rayon);
+}
+
+.page-erreur { padding: 3rem 1rem; text-align: center; }
+.page-erreur__code { margin: 0; font-size: 4rem; font-weight: 800; color: var(--vert); line-height: 1; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat { padding: 1rem; background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--rayon); }
+.stat__valeur { font-size: 1.6rem; font-weight: 700; color: var(--vert); }
+.stat__libelle { color: var(--texte-doux); font-size: .85rem; }
+
+/* ---------- Petite taille d'écran ---------- */
+@media (max-width: 800px) {
+    .recherche, .fiche, .colonnes, .formulaire__ligne { grid-template-columns: 1fr; }
+    .bandeau h1 { font-size: 1.4rem; }
+    .bulle { max-width: 90%; }
+}
