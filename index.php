@@ -1,17 +1,10 @@
 <?php
-// Il reste à remplir $categories et $annonces avec des fonctions écrites dans includes/annonces.php.
-
 require_once __DIR__ . '/includes/init.php';
-// membre 2 : require_once __DIR__ . '/includes/annonces.php';
+require_once __DIR__ . '/includes/annonces.php';
 
-// membre 2 : $categories = listerCategories($pdo);
-// Chaque catégorie : id_categorie, nom
-$categories = [];
+$categories = getCategories($pdo);
 
-//  membre 2 : $annonces = dernieresAnnonces($pdo);
-// Chaque annonce : id_annonce, titre, prix, ville, date_publication, categorie, chemin (photo principale ou NULL)
-
-$annonces = [];
+$annonces = getDernieresAnnonces($pdo);
 
 $titre = 'Accueil';
 $pageActive = '';
