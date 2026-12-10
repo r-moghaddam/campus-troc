@@ -102,6 +102,7 @@ require __DIR__ . '/includes/header.php';
 
         <h2>Description</h2>
         <p class="fiche__description"><?= e($annonce['description']) ?></p>
+        <?php require __DIR__ . '/includes/actions_annonce.php'; ?>
 
     </div>
 
