@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/init.php';
 require_once __DIR__ . '/../includes/statistiques.php';
-
+require_once __DIR__ . '/../includes/annonces_sans_photo.php';
 // Réservé aux administrateurs : utilise la fonction du groupe si elle existe.
 exigerRole(['admin']);
 
@@ -10,6 +10,8 @@ $prixMoyens   = stats_prix_moyen_par_categorie($pdo);
 
 $titre = 'Tableau de bord – Administration';
 $pageActive = 'admin';
+$sansPhoto = annonces_en_ligne_sans_photo($pdo);
+
 require __DIR__ . '/../includes/header.php';
 ?>
 <h1>Tableau de bord</h1>
@@ -50,4 +52,25 @@ require __DIR__ . '/../includes/header.php';
     </table>
     </div>
 </section>
+<section class="boite">
+    <h2>Annonces en ligne sans photo</h2>
+    <?php if (!$sansPhoto): ?>
+        <p class="vide">Toutes les annonces en ligne ont au moins une photo.</p>
+    <?php else: ?>
+        <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead><tr><th class="nombre">N°</th><th>Titre</th><th>Publiée le</th></tr></thead>
+            <tbody>
+            <?php foreach ($sansPhoto as $l): ?>
+                <tr>
+                    <td class="nombre"><?= (int) $l['id_annonce'] ?></td>
+                    <td><a href="<?= BASE_URL ?>annonce.php?id=<?= (int) $l['id_annonce'] ?>"><?= e($l['titre']) ?></a></td>
+                    <td><?= e(formaterDate($l['date_publication'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+    <?php endif; ?>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>
