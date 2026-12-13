@@ -7,7 +7,7 @@ Collaborateurs : Raha Moghaddam, Anes Lyamine Oucissa, Muhametali Peker, Baker D
 
 Technologies utilisées : PHP 8 (PDO), MySQL 8, HTML, CSS.
 
-![Image Page d'accueil du site](image.png)
+![Page d'accueil du site Campus Troc](accueil.png)
 
 ## Installation (WampServer, PHP 8, MySQL 8)
 
@@ -60,6 +60,7 @@ campus_troc/
 ├── annonce-statut.php
 │
 ├── favoris.php
+├── favori_toggle.php
 ├── messagerie.php
 ├── conversation.php
 │
@@ -79,13 +80,15 @@ campus_troc/
 │   ├── footer.php
 │   ├── carte-annonce.php
 │   ├── formulaire_annonce.php
+│   ├── actions_annonce.php
 │   ├── utilisateurs.php
 │   ├── annonces.php
 │   ├── annonces_membre.php
 │   ├── favoris.php
 │   ├── messages.php
 │   ├── categories.php
-│   └── statistiques.php
+│   ├── statistiques.php
+│   └── annonces_sans_photo.php
 │
 ├── assets/
 │   ├── css/style.css
@@ -95,10 +98,10 @@ campus_troc/
 │
 ├── sql/
 │   ├── creation.sql
-│   ├── donnees.sql
-│   └── modifications.sql
+│   └── donnees.sql
 │
 └── docs/
+    ├── accueil.png
     ├── mcd.png
     ├── mld.md
     └── requetes.sql
