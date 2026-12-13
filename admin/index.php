@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../includes/init.php';
 require_once __DIR__ . '/../includes/statistiques.php';
 require_once __DIR__ . '/../includes/annonces_sans_photo.php';
-// Réservé aux administrateurs : utilise la fonction du groupe si elle existe.
 exigerRole(['admin']);
 
 $parCategorie = stats_nombre_annonces_par_categorie($pdo);
@@ -44,7 +43,7 @@ require __DIR__ . '/../includes/header.php';
             <tr>
                 <td><?= e($ligne['nom']) ?></td>
                 <td class="nombre">
-                    <?= $ligne['prix_moyen'] === null ? '—' : e(formaterPrix((float) $ligne['prix_moyen'])) . ' €') ?>
+                    <?= $ligne['prix_moyen'] === null ? '—' : e(formaterPrix((float) $ligne['prix_moyen'])) ?>
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -72,5 +71,5 @@ require __DIR__ . '/../includes/header.php';
         </table>
         </div>
     <?php endif; ?>
-
+</section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
