@@ -7,7 +7,7 @@ Collaborateurs : Raha Moghaddam, Anes Lyamine Oucissa, Muhametali Peker, Baker D
 
 Technologies utilisées : PHP 8 (PDO), MySQL 8, HTML, CSS.
 
-![Page d'accueil du site Campus Troc](accueil.png)
+![Page d'accueil du site Campus Troc](docs/accueil.png)
 
 ## Installation (WampServer, PHP 8, MySQL 8)
 
