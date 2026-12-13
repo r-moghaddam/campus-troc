@@ -238,3 +238,19 @@ function getPhotosAnnonce($pdo, $idAnnonce)
 
     return $stmt->fetchAll();
 }
+
+// 8. Retirer une annonce (modération)
+function retirerAnnonce($pdo, $id)
+{
+    $sql = "
+        UPDATE annonces
+        SET statut = 'retiree'
+        WHERE id = :id
+    ";
+
+    $stmt = $pdo->prepare($sql);
+
+    return $stmt->execute([
+        'id' => $id
+    ]);
+}
